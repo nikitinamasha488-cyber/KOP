@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net9.0-windows</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<PackageId>ComponentOrientedPlatform</PackageId>
+		<Version>1.0.0</Version>
+		<Authors>marianikitina</Authors>
+		<Description>Контракт для компонентного приложения</Description>
+	</PropertyGroup>
+</Project>

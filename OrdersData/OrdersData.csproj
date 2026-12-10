@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  
+	  <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+	  <PackageId>OrdersData</PackageId>
+	  <Version>1.0.0</Version>
+	  <Authors>marianikitina</Authors>
+	  <Description>Модель и репозиторий заказов</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>
