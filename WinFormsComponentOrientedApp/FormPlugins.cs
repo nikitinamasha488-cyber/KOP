@@ -37,7 +37,7 @@ namespace WinFormsComponentOrientedApp
                 }
                 catch
                 {
-                    // не плагин или не хватает зависимостей — пропускаем
+  
                 }
             }
 
@@ -111,11 +111,7 @@ namespace WinFormsComponentOrientedApp
                 return;
             }
 
-            var images = orders
-                .Select(o => !string.IsNullOrEmpty(o.Photo) && File.Exists(o.Photo)
-                    ? File.ReadAllBytes(o.Photo)
-                    : MakePlaceholder($"Заказ №{o.Id}\n{o.CustomerName}\nнет фото"))
-                .ToList();
+            var images = orders.Select(MakeCard).ToList();
 
             string? path = AskPath(plugin.DocumentFormat, "Фотографии заказов");
             if (path == null) return;
@@ -190,6 +186,60 @@ namespace WinFormsComponentOrientedApp
             using var ms = new MemoryStream();
             bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
             return ms.ToArray();
+        }
+        private static byte[] MakeCard(Order order)
+        {
+            const int width = 400, textHeight = 95, photoHeight = 240;
+
+            using var bmp = new Bitmap(width, textHeight + photoHeight);
+            using var g = Graphics.FromImage(bmp);
+            g.Clear(Color.White);
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+
+            using var fontBold = new Font("Arial", 12, FontStyle.Bold);
+            using var font = new Font("Arial", 11);
+            using var line = new StringFormat
+            {
+                Trimming = StringTrimming.EllipsisCharacter,
+                FormatFlags = StringFormatFlags.NoWrap
+            };
+
+            g.DrawString($"Заказ №{order.Id}", fontBold, Brushes.Black,
+                new RectangleF(8, 6, width - 16, 22), line);
+            g.DrawString($"ФИО: {order.CustomerName}", font, Brushes.Black,
+                new RectangleF(8, 30, width - 16, 20), line);
+            g.DrawString($"Товар: {order.SelectedProduct}", font, Brushes.Black,
+                new RectangleF(8, 50, width - 16, 20), line);
+            g.DrawString($"Email: {order.Email}", font, Brushes.Black,
+                new RectangleF(8, 70, width - 16, 20), line);
+
+            var area = new Rectangle(0, textHeight, width, photoHeight);
+            if (!string.IsNullOrEmpty(order.Photo) && File.Exists(order.Photo))
+            {
+                using var ms = new MemoryStream(File.ReadAllBytes(order.Photo));
+                using var photo = Image.FromStream(ms);
+
+                double k = Math.Min((double)width / photo.Width, (double)photoHeight / photo.Height);
+                int w = (int)(photo.Width * k);
+                int h = (int)(photo.Height * k);
+                g.DrawImage(photo, (width - w) / 2, textHeight + (photoHeight - h) / 2, w, h);
+            }
+            else
+            {
+                g.FillRectangle(Brushes.WhiteSmoke, area);
+                using var center = new StringFormat
+                {
+                    Alignment = StringAlignment.Center,
+                    LineAlignment = StringAlignment.Center
+                };
+                g.DrawString("нет фото", font, Brushes.Gray, area, center);
+            }
+
+            g.DrawRectangle(Pens.Gray, 0, 0, width - 1, bmp.Height - 1);
+
+            using var output = new MemoryStream();
+            bmp.Save(output, System.Drawing.Imaging.ImageFormat.Png);
+            return output.ToArray();
         }
     }
 }
