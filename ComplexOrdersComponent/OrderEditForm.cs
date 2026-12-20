@@ -1,4 +1,8 @@
-﻿using System;
+﻿
+using System;
+using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Windows.Forms;
 using OrdersData;
@@ -10,6 +14,7 @@ namespace ComplexOrdersComponent
         private readonly Order? _editingOrder;
         private readonly bool _isNew;
         private bool _hasChanges;
+        private bool _photoChanged;
 
         public OrderEditForm(Order? order)
         {
@@ -31,10 +36,10 @@ namespace ComplexOrdersComponent
             txtCustomerName.TextChanged += (s, e) => _hasChanges = true;
             emailInput.ValueChanged += (s, e) => _hasChanges = true;
             checkedListProduct.SelectionChanged += (s, e) => _hasChanges = true;
+            imageLoader.AvatarChanged += (s, e) => { _hasChanges = true; _photoChanged = true; };
 
             btnSave.Click += BtnSave_Click;
             btnCancel.Click += BtnCancel_Click;
-
             FormClosing += OrderEditForm_FormClosing;
         }
 
@@ -48,15 +53,14 @@ namespace ComplexOrdersComponent
             if (!string.IsNullOrEmpty(order.Email))
                 emailInput.Value = order.Email;
 
-            if (!string.IsNullOrEmpty(order.Photo))
+            if (!string.IsNullOrEmpty(order.Photo) && File.Exists(order.Photo))
             {
                 try
                 {
-                    imageLoader.Avatar = System.Drawing.Image.FromFile(order.Photo);
+                    imageLoader.Avatar = Image.FromFile(order.Photo);
                 }
                 catch
                 {
-                  
                 }
             }
 
@@ -75,6 +79,7 @@ namespace ComplexOrdersComponent
             }
 
             string email;
+
             try
             {
                 email = emailInput.Value;
@@ -87,14 +92,34 @@ namespace ComplexOrdersComponent
             }
 
             string product = checkedListProduct.SelectedValue;
+
             if (string.IsNullOrEmpty(product))
             {
-                MessageBox.Show("Выберите товар", "Ошибка",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Выберите товар", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             string photoPath = _editingOrder?.Photo ?? string.Empty;
+
+            if (_photoChanged && imageLoader.Avatar != null)
+            {
+                string photosFolder = Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    "OrderPhotos"
+                );
+
+                Directory.CreateDirectory(photosFolder);
+
+                photoPath = Path.Combine(
+                    photosFolder,
+                    $"photo_{Guid.NewGuid():N}.jpg"
+                );
+
+                using (Bitmap bitmap = new Bitmap(imageLoader.Avatar))
+                {
+                    bitmap.Save(photoPath, ImageFormat.Jpeg);
+                }
+            }
 
             var order = new Order
             {
@@ -123,14 +148,14 @@ namespace ComplexOrdersComponent
         private void OrderEditForm_FormClosing(object? sender, FormClosingEventArgs e)
         {
             if (!_hasChanges) return;
-
             if (DialogResult == DialogResult.OK) return;
 
             var result = MessageBox.Show(
                 "Есть несохранённые изменения. Закрыть без сохранения?",
                 "Подтверждение",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Question
+            );
 
             if (result == DialogResult.No)
                 e.Cancel = true;

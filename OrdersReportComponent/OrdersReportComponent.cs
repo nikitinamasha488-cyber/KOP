@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Windows.Forms;
-using OrdersData;
+﻿using OrdersData;
 
 namespace OrdersReportComponent
 {
@@ -20,6 +17,7 @@ namespace OrdersReportComponent
         private void InitReport()
         {
             dataGridViewReport.Columns.Clear();
+
             dataGridViewReport.Columns.Add("CustomerName", "ФИО заказчика");
             dataGridViewReport.Columns.Add("SelectedProduct", "Товар");
             dataGridViewReport.Columns.Add("Email", "Email");
@@ -33,11 +31,11 @@ namespace OrdersReportComponent
 
             comboProduct.Items.Clear();
             comboProduct.Items.Add("(все)");
+
             foreach (var p in products)
                 comboProduct.Items.Add(p);
 
             comboProduct.SelectedIndex = 0;
-
             ApplyFilter();
         }
 
@@ -47,9 +45,13 @@ namespace OrdersReportComponent
 
             var orders = OrdersRepository.GetAll();
 
-            string selected = comboProduct.SelectedItem?.ToString() ?? "(все)";
+            string selected =
+                comboProduct.SelectedItem?.ToString() ?? "(все)";
+
             if (selected != "(все)")
-                orders = orders.Where(o => o.SelectedProduct == selected).ToList();
+                orders = orders
+                    .Where(o => o.SelectedProduct == selected)
+                    .ToList();
 
             foreach (var order in orders)
             {

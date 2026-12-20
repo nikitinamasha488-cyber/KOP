@@ -1,32 +1,35 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <UseWindowsForms>true</UseWindowsForms>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <PlatformTarget>x64</PlatformTarget>
-  </PropertyGroup>
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net9.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<PlatformTarget>x64</PlatformTarget>
+	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.12" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- Сначала собрать компоненты, потом копировать их DLL -->
 		<ProjectReference Include="..\WinFormsControlLibrary\SimpleOrdersComponent.csproj" ReferenceOutputAssembly="false" />
 		<ProjectReference Include="..\ComplexOrdersComponent\ComplexOrdersComponent.csproj" ReferenceOutputAssembly="false" />
 		<ProjectReference Include="..\OrdersReportComponent\OrdersReportComponent.csproj" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="..\ExcelImagesPlugin\ExcelImagesPlugin.csproj" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="..\PdfBarChartPlugin\PdfBarChartPlugin.csproj" ReferenceOutputAssembly="false" />
 		<ProjectReference Include="..\ClassLibrary\ComponentOrientedPlatform.csproj" />
 		<ProjectReference Include="..\WinFormsControlLibrary1\WinFormsControlLibrary1.csproj" />
+		<ProjectReference Include="..\PluginsContracts\PluginsContracts.csproj" />
+		<ProjectReference Include="..\OrdersData\OrdersData.csproj" />
 	</ItemGroup>
 
-  <ItemGroup>
-    <None Update="license.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
+	<ItemGroup>
+		<None Update="license.txt">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 
 	<Target Name="CopyExtensions" AfterTargets="Build">
 		<ItemGroup>
@@ -34,4 +37,12 @@
 		</ItemGroup>
 		<Copy SourceFiles="@(ExtensionFiles)" DestinationFolder="$(OutDir)Extensions" SkipUnchangedFiles="true" />
 	</Target>
+
+	<Target Name="CopyPlugins" AfterTargets="Build">
+		<ItemGroup>
+			<PluginFiles Include="$(SolutionDir)Plugins\*.dll" />
+		</ItemGroup>
+		<Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(OutDir)Plugins" SkipUnchangedFiles="true" />
+	</Target>
+
 </Project>

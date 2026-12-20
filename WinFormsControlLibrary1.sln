@@ -25,6 +25,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ComplexOrdersComponent", "C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrdersReportComponent", "OrdersReportComponent\OrdersReportComponent.csproj", "{22F84474-5FA6-4750-AF16-FBC6BFE00C31}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PluginsContracts", "PluginsContracts\PluginsContracts.csproj", "{557DA964-8B15-43DB-98CD-A3AD5E4DD7EA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExcelImagesPlugin", "ExcelImagesPlugin\ExcelImagesPlugin.csproj", "{E4ED089E-5D4A-4C29-ABDE-33175A26EBB5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PdfBarChartPlugin", "PdfBarChartPlugin\PdfBarChartPlugin.csproj", "{4FFE86DB-D574-4700-9ECB-DD297B4C0818}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,6 +65,18 @@ Global
 		{22F84474-5FA6-4750-AF16-FBC6BFE00C31}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{22F84474-5FA6-4750-AF16-FBC6BFE00C31}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{22F84474-5FA6-4750-AF16-FBC6BFE00C31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{557DA964-8B15-43DB-98CD-A3AD5E4DD7EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{557DA964-8B15-43DB-98CD-A3AD5E4DD7EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{557DA964-8B15-43DB-98CD-A3AD5E4DD7EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{557DA964-8B15-43DB-98CD-A3AD5E4DD7EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4ED089E-5D4A-4C29-ABDE-33175A26EBB5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4ED089E-5D4A-4C29-ABDE-33175A26EBB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4ED089E-5D4A-4C29-ABDE-33175A26EBB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4ED089E-5D4A-4C29-ABDE-33175A26EBB5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FFE86DB-D574-4700-9ECB-DD297B4C0818}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FFE86DB-D574-4700-9ECB-DD297B4C0818}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FFE86DB-D574-4700-9ECB-DD297B4C0818}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FFE86DB-D574-4700-9ECB-DD297B4C0818}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

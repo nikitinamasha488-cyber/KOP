@@ -38,6 +38,14 @@ namespace WinFormsComponentOrientedApp
                 MessageBox.Show(ex.Message, "Ошибка при загрузке компонент");
             }
 
+            var pluginsMenu = new ToolStripMenuItem("Расширения");
+            pluginsMenu.Click += (s, e) =>
+            {
+                using var form = new FormPlugins();
+                form.ShowDialog(this);
+            };
+            ReportsToolStripMenuItem.DropDownItems.Add(pluginsMenu);
+
         }
 
         private static List<IComponentContract> LoadExtensions()
